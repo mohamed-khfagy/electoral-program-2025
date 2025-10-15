@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرنامج الانتخابي التفاعلي | م. محمد عبد اللاه خفاجي</title>
+    <!-- Chosen Palette: Professional Blue & Orange -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        body { font-family: 'Cairo', sans-serif; background-color: #F5F5F5; }
+        
+        /* Navigation Styles */
+        .nav-link.active { color: #F7A100; border-bottom-color: #F7A100; }
+        
+        /* Chart Container for responsiveness */
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        
+        /* Tab Styles */
+        .tab-btn { background-color: #E0EFFF; color: #004E89; transition: all 0.2s; }
+        .tab-btn:hover { background-color: #C1D5E7; }
+        .tab-btn.active { background-color: #004E89; color: white; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Flowchart Styles (Infrastructure) */
+        .flow-step { transition: transform 0.2s, box-shadow 0.2s; }
+        .flow-step:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="text-[#333333]">
+
+    <header class="bg-[#004E89] text-white shadow-lg text-center py-8 px-4">
+        <h1 class="text-4xl md:text-5xl font-black">المهندس محمد عبد اللاه خفاجي</h1>
+        <p class="text-lg md:text-xl font-semibold text-[#8BC3E7] mt-2">مرشح مجلس النواب ٢٠٢٥ | دائرة أبو تشت وفرشوط</p>
+        <div class="mt-6 flex justify-center items-center gap-6 bg-white/10 max-w-xs mx-auto p-3 rounded-xl">
+            <div class="text-center">
+                <p class="text-lg font-bold">الرمز</p>
+                <p class="text-5xl" role="img" aria-label="Ship">🚢</p>
+            </div>
+            <div class="border-l-2 border-white/50 h-16"></div>
+            <div class="text-center">
+                <p class="text-lg font-bold">الرقم</p>
+                <p class="text-5xl font-black">١٧</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-sm shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center items-center overflow-x-auto">
+                <a href="#education" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">التعليم</a>
+                <a href="#health" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">الصحة</a>
+                <a href="#infrastructure" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">البنية التحتية</a>
+                <a href="#agriculture" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">الفلاح</a>
+                <a href="#youth" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">الشباب</a>
+                <a href="#woman" class="nav-link text-sm md:text-base font-bold text-[#407BA7] py-4 px-3 md:px-5 border-b-4 border-transparent hover:text-[#F7A100] transition-colors whitespace-nowrap">المرأة والطفل</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- CANDIDATE PROFILE / CV SECTION -->
+        <section id="candidate-profile" class="bg-white rounded-xl shadow-2xl p-6 md:p-10 mb-10 border-t-8 border-[#F7A100]">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#004E89] mb-8 text-center border-b pb-4">السيرة الذاتية والمناصب القيادية</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                
+                <!-- Photo and Quick Summary -->
+                <div class="md:col-span-1 flex flex-col items-center">
+                    <!-- التعديل: إضافة object-position-top لتركيز التغطية على الوجه -->
+                    <img src="IMG_20250913_004445.png.jpg" 
+                         alt="صورة المرشح م. محمد عبد اللاه خفاجي"
+                         loading="lazy"
+                         class="w-full max-w-xs md:max-w-none rounded-xl shadow-lg border-4 border-[#8BC3E7] mb-6 object-cover h-80 object-top">
+
+                    <div class="text-center bg-[#F0F8FF] p-4 rounded-lg w-full">
+                        <h3 class="text-2xl font-bold text-[#004E89]">م. محمد عبد اللاه خفاجي</h3>
+                        <p class="text-lg text-gray-700 font-semibold mt-1">مرشح مجلس النواب ٢٠٢٥</p>
+                        <p class="text-sm text-[#F7A100] mt-2">قيادة تنموية</p>
+                    </div>
+                </div>
+
+                <!-- Detailed CV Points and Vision -->
+                <div class="md:col-span-2 space-y-6">
+                    
+                    <div class="bg-gray-50 border-r-4 border-[#F7A100] p-4 rounded-lg shadow-sm">
+                        <h4 class="text-xl font-bold text-[#004E89] mb-2 flex items-center">
+                            <span class="text-3xl mr-2">🎯</span> قصة الكفاح والطموح والمواقف المشهودة
+                        </h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            المهندس محمد عبداللاه خفاجي هو الشاب الصعيدي المكافح الذي شد رحاله إلى الخليج بحثًا عن حياة كريمة يؤمّن بها مستقبل أولاده، حاملاً هموم الشباب المغترب الساعي وراء الرزق بكرامة. انطلقت خدماته لأهله من أبناء مركز أبو تشت وفرشوط واتسعت لتشمل كافة أبناء الجالية المصرية في الخارج، الذين لمسوا عطاءه ووقفاته المشهودة. لم يتوانَ يومًا عن خدمة من يحتاجه في غربته، حاضرًا في السراء والضراء، منفقًا من وقته وجهده وماله دون بخل أو تردد.
+                            <br><br>
+                            واليوم، وبعد سنوات من خدمة المصريين في الخارج، آن الأوان ليكون بين أهله وأبناء دائرته، مكملًا مسيرة العطاء والخدمة، ممثلًا لكل مكافح مهموم بأمر وطنه وأبناء شعبه.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold text-[#407BA7] mb-3 flex items-center">
+                            <span class="text-2xl mr-2">⭐</span> المناصب والعضويات القيادية
+                        </h4>
+                        <ul class="space-y-2 text-gray-700 pr-5 list-disc marker:text-[#F7A100] font-semibold">
+                            <li>**نائب رئيس** الاتحاد العام للقبائل العربية.</li>
+                            <li>**عضو** بالاتحاد العام للمصريين بالخارج، لخدمة أبناء دائرته وأبناء الوطن المغتربين عامةً.</li>
+                            <li>**عضو فعال** في حملة الرئيس لمكافحة الفساد والتطرف ودعم مؤسسات الدولة.</li>
+                            <li>عمل **مندوبًا** لحملة الرئيس في الانتخابات الأخيرة بدولة الكويت.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END CANDIDATE PROFILE / CV SECTION -->
+        
+        <div id="app-content">
+            <!-- Interactive Sections will be rendered here by JavaScript -->
+        </div>
+
+    </main>
+    
+    <!-- Footer (Communication Pledge Section) -->
+    <footer class="bg-[#333333] text-white text-center py-8 px-4 mt-12">
+        <h3 class="text-2xl font-bold mb-3">محور التواصل وخدمة المواطنين</h3>
+        <p class="max-w-3xl mx-auto mb-5 text-gray-300">
+            <strong>المبدأ العام:</strong> نلتزم بأن نكون صوتكم، وننشئ قنوات اتصال مباشرة لمتابعة مشاكلكم وتحقيق طلباتكم، بما يضمن متابعة تنفيذ الوعود الانتخابية.
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-4 text-sm font-semibold">
+             <span class="bg-white/10 p-2 rounded-md">✓ إنشاء مكتب خدمة للمواطنين</span>
+             <span class="bg-white/10 p-2 rounded-md">✓ تخصيص لقاء أسبوعي مباشر مع الأهالي</span>
+             <span class="bg-white/10 p-2 rounded-md">✓ صفحة رسمية لتلقي الشكاوى والمتابعة</span>
+        </div>
+        <p class="mt-8 text-xl font-black text-[#F7A100]">معًا... نبني بكرة لعيالنا ولبلدنا</p>
+    </footer>
+
+    <script>
+        // Data structure for the entire electoral program
+        const appData = {
+            education: {
+                id: 'education',
+                title: 'التعليم: الاستثمار في أجيال المستقبل',
+                challenge: {
+                    intro: 'يواجه أبناؤنا تحديات كبيرة تتمثل في تكدس الفصول، ضعف البنية التحتية للمدارس، والحاجة للسفر لمسافات طويلة بسبب ندرة المدارس المتخصصة.',
+                    points: [
+                        'تكدس الفصول وضعف البنية التحتية للمدارس.',
+                        'سفر الطلاب لمسافات طويلة بسبب قلة المدارس الثانوية والفنية.',
+                        'غياب مدارس تجريبية أو لغات في الدائرة.'
+                    ]
+                },
+                plan: {
+                    intro: 'نهدف لتوفير بيئة تعليمية مناسبة وقريبة لكل طالب. يوضح الرسم البياني خطتنا للتوسع في المنشآت التعليمية لتقليل الكثافة الطلابية وتوفير خيارات متنوعة.',
+                    chartType: 'bar',
+                    chartData: {
+                        labels: ['مدارس أساسي', 'مدارس فنية', 'مدارس تجريبية'],
+                        datasets: [
+                            { label: 'قائم حاليًا', data: [15, 3, 0], backgroundColor: '#407BA7' },
+                            { label: 'الخطة المستهدفة', data: [20, 5, 1], backgroundColor: '#8BC3E7' }
+                        ]
+                    }
+                }
+            },
+            health: {
+                id: 'health',
+                title: 'الصحة: رعاية متكاملة ومتاحة للجميع',
+                challenge: {
+                    intro: 'يمثل نقص الكوادر الطبية والأجهزة تحديًا كبيرًا في مستشفياتنا، مما يؤثر بشكل مباشر على مرضى الحالات الحرجة.',
+                    points: [
+                        'نقص الأطباء والأجهزة والمستلزمات الطبية بالمستشفيات.',
+                        'ضعف خدمات الطوارئ والإسعاف في القرى.',
+                        'معاناة مرضى الغسيل الكلوي والأطفال المبتسرين.'
+                    ]
+                },
+                plan: {
+                    intro: 'نركز على سد الفجوة في الخدمات الطبية الحرجة. يوضح الرسم البياني توزيع أولوياتنا لدعم الحالات الأكثر احتياجًا في الدائرة.',
+                    chartType: 'doughnut',
+                    chartData: {
+                        labels: ['وحدات غسيل كلوي', 'حضانات أطفال', 'كوادر طبية متخصصة', 'نقاط إسعاف'],
+                        datasets: [{
+                            label: 'أولويات الدعم الصحي',
+                            data: [40, 30, 20, 10],
+                            backgroundColor: ['#004E89', '#407BA7', '#8BC3E7', '#F7A100'],
+                            hoverOffset: 4
+                        }]
+                    }
+                }
+            },
+            infrastructure: {
+                id: 'infrastructure',
+                title: 'البنية التحتية: أساس الحياة الكريمة',
+                challenge: {
+                    intro: 'تهالك الطرق ونقص شبكات الصرف الصحي وانقطاع الكهرباء هي مشاكل يومية تؤثر على جودة حياتنا جميعًا.',
+                    points: [
+                        'تهالك الطرق الرئيسية والزراعية.',
+                        'نقص شبكات الصرف الصحي بمعظم القرى.',
+                        'انقطاع الكهرباء وضعف الجهد في بعض المناطق.'
+                    ]
+                },
+                plan: {
+                    intro: 'خطتنا هي تنفيذ مشاريع بنية تحتية متكاملة ومستدامة. يوضح المخطط التالي أولويات العمل لتحسين الخدمات الأساسية.',
+                    isFlowchart: true, // Custom flag for flow chart rendering
+                    steps: [
+                        { icon: '🛣️', text: 'رصف وتوسعة<br>الطرق الرئيسية', color: '#004E89' },
+                        { icon: '🚰', text: 'إدخال مشاريع<br>الصرف الصحي للقرى', color: '#407BA7' },
+                        { icon: '⚡', text: 'تقوية شبكة الكهرباء<br>وتوصيل الغاز الطبيعي', color: '#8BC3E7', textColor: '#004E89' }
+                    ]
+                }
+            },
+            agriculture: {
+                id: 'agriculture',
+                title: 'دعم الفلاح: عصب الاقتصاد المحلي',
+                challenge: {
+                    intro: 'يواجه المزارعون تحديات جسيمة تؤثر على دخلهم، أبرزها ارتفاع أسعار المستلزمات وتأخر استلام المحاصيل.',
+                    points: [
+                        'ارتفاع أسعار الأسمدة والمبيدات وتكاليف الإنتاج.',
+                        'تأخر استلام المحاصيل وصرف المستحقات.',
+                        'غياب الدعم الفني والإرشاد الزراعي.'
+                    ]
+                },
+                plan: {
+                    intro: 'نلتزم بدعم الفلاح لزيادة إنتاجيته ودخله. الرسم البياني يوضح كيف تهدف خطتنا إلى تغيير الهيكل المالي للمزارع نحو الأفضل (القيمة نسبة مئوية).',
+                    chartType: 'bar',
+                    isStacked: true,
+                    indexAxis: 'y', // Horizontal bar chart
+                    chartData: {
+                        labels: ['مؤشرات الدخل'],
+                        datasets: [
+                            { label: 'تكاليف الإنتاج (الوضع الحالي)', data: [70], backgroundColor: '#F7A100' },
+                            { label: 'صافي دخل الفلاح (الوضع الحالي)', data: [30], backgroundColor: '#8BC3E7' },
+                            { label: 'تكاليف الإنتاج (المستهدف)', data: [55], backgroundColor: '#FFC866' },
+                            { label: 'صافي دخل الفلاح (المستهدف)', data: [45], backgroundColor: '#407BA7' }
+                        ]
+                    }
+                }
+            },
+            youth: {
+                id: 'youth',
+                title: 'الشباب والفرص: بناء قادة المستقبل',
+                challenge: {
+                    intro: 'غياب فرص العمل ومراكز التدريب يدفع شبابنا للبحث عن مستقبلهم خارج الدائرة، مع نقص واضح في الأنشطة الرياضية والثقافية.',
+                    points: [
+                        'قلة فرص العمل داخل الدائرة.',
+                        'غياب مراكز تدريب مهني وتأهيل للشباب.',
+                        'نقص الأنشطة الرياضية والثقافية.'
+                    ]
+                },
+                plan: {
+                    intro: 'سنعمل على تأهيل الشباب وخلق فرص عمل حقيقية لهم. يوضح الرسم أعداد الشباب المستهدف تدريبهم سنوياً في المجالات الأكثر طلباً.',
+                    chartType: 'bar',
+                    chartData: {
+                        labels: ['كهرباء', 'سباكة', 'حاسب آلي', 'حرف يدوية'],
+                        datasets: [{
+                            label: 'عدد المتدربين المستهدفين',
+                            data: [150, 100, 150, 100],
+                            backgroundColor: ['#004E89', '#407BA7', '#8BC3E7', '#F7A100']
+                        }]
+                    }
+                }
+            },
+            woman: {
+                id: 'woman',
+                title: 'المرأة والطفل: التمكين والرعاية',
+                challenge: {
+                    intro: 'لتمكين المرأة وضمان حقوق الطفل، نعمل على حل مشاكل نقص الدعم المهني والاجتماعي، وقلة الأطر الداعمة للأمهات العاملات.',
+                    points: [
+                        'ضعف مشاركة المرأة في سوق العمل وتدني الدخل.',
+                        'نقص الحضانات المرخصة في القرى.',
+                        'غياب برامج توعية ودعم صحي وغذائي للأمهات والأطفال.'
+                    ]
+                },
+                plan: {
+                    intro: 'خطة عمل متكاملة لدعم المرأة اقتصادياً واجتماعياً، وتوفير بيئة صحية وآمنة للطفل.',
+                    isIconList: true, // Custom flag for icon list rendering
+                    list: [
+                        { icon: '🧵', text: 'دعم مشروعات صغيرة للنساء (خياطة، منتجات غذائية، تربية دواجن).' },
+                        { icon: '👶', text: 'إنشاء حضانات مرخصة وآمنة في القرى لتسهيل عمل الأمهات.' },
+                        { icon: '🩺', text: 'إطلاق برامج توعية صحية وغذائية مجانية للأمهات والأطفال.' }
+                    ]
+                }
+            }
+        };
+
+        const mainContent = document.getElementById('app-content');
+
+        const sectionsOrder = ['education', 'health', 'infrastructure', 'agriculture', 'youth', 'woman'];
+
+        // Function to render the specific visualization based on plan type
+        function renderVisualization(sectionId, planData) {
+            if (planData.chartType) {
+                // Handle Chart.js visualizations (bar, doughnut)
+                const canvasId = `chart-${sectionId}`;
+                return `
+                    <div class="chart-container">
+                        <canvas id="${canvasId}"></canvas>
+                    </div>
+                `;
+            } else if (planData.isFlowchart) {
+                // Handle Flowchart (Infrastructure)
+                return `
+                    <div class="flex flex-col md:flex-row items-stretch justify-center space-y-4 md:space-y-0 md:space-x-4 md:space-x-reverse text-center">
+                        ${planData.steps.map((step, index) => `
+                            <div class="flow-step bg-white p-6 rounded-xl shadow-lg border-b-4 border-[${step.color}] hover:shadow-xl flex-1 max-w-sm mx-auto transition duration-300">
+                                <!-- Step Icon and Number -->
+                                <div class="flex items-center justify-center mb-3">
+                                    <span class="text-4xl mr-3">${step.icon}</span>
+                                    <span class="text-3xl font-black text-[${step.color}]">${index + 1}</span>
+                                </div>
+                                <p class="text-lg font-bold text-gray-700">${step.text}</p>
+                            </div>
+                            ${index < planData.steps.length - 1 ? '<div class="hidden md:flex items-center text-[#407BA7] text-4xl font-bold p-2">←</div>' : ''}
+                        `).join('')}
+                    </div>
+                `;
+            } else if (planData.isIconList) {
+                // Handle Icon List (Woman & Child)
+                return `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-6">
+                        ${planData.list.map(item => `
+                            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#F7A100] hover:shadow-lg transition duration-300">
+                                <p class="text-5xl mb-4">${item.icon}</p>
+                                <p class="text-lg font-semibold text-gray-700">${item.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            return '';
+        }
+
+        // Function to render a complete section
+        function renderSection(id, data) {
+            const vizHtml = renderVisualization(id, data.plan);
+
+            return `
+                <section id="${id}" class="section-card bg-white rounded-xl shadow-lg p-6 md:p-8 mb-10 border-t-8 border-[#004E89] scroll-mt-24">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#004E89] mb-6 text-center">${data.title}</h2>
+                    
+                    <!-- Tab Buttons -->
+                    <div class="flex justify-center mb-6">
+                        <button class="tab-btn active font-bold text-base md:text-lg px-6 py-2 rounded-r-lg shadow-inner" data-target="challenge-${id}" data-id="${id}">التحديات والمشكلات</button>
+                        <button class="tab-btn font-bold text-base md:text-lg px-6 py-2 rounded-l-lg shadow-inner" data-target="plan-${id}" data-id="${id}">خطتنا والحلول</button>
+                    </div>
+
+                    <!-- Challenge Content -->
+                    <div id="challenge-${id}" class="tab-content active border-r-4 border-[#F7A100] p-4 bg-gray-50 rounded-lg">
+                        <p class="text-xl font-semibold text-[#407BA7] mb-4">${data.challenge.intro}</p>
+                        <ul class="space-y-2 text-gray-700 pr-5 list-disc marker:text-[#F7A100]">
+                            ${data.challenge.points.map(point => `<li>${point}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Plan Content (Hidden by default) -->
+                    <div id="plan-${id}" class="tab-content border-l-4 border-[#004E89] p-4 bg-gray-50 rounded-lg">
+                        <p class="text-xl font-semibold text-[#004E89] mb-6">${data.plan.intro}</p>
+                        ${vizHtml}
+                    </div>
+                </section>
+            `;
+        }
+        
+        // Function to initialize Chart.js for a given section
+        function initChart(id, planData) {
+            const canvas = document.getElementById(`chart-${id}`);
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            
+            // Configuration for RTL Charts
+            Chart.defaults.font.family = 'Cairo, sans-serif';
+            Chart.defaults.font.size = 14;
+            Chart.defaults.plugins.tooltip.rtl = true;
+            Chart.defaults.plugins.legend.rtl = true;
+            Chart.defaults.plugins.legend.position = 'bottom';
+            Chart.defaults.scale.rtl = true;
+            
+            let options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { padding: 20, usePointStyle: true },
+                    },
+                    tooltip: {
+                        bodyFont: { size: 14, weight: 'bold' },
+                        titleFont: { size: 16, weight: 'bold' }
+                    }
+                },
+                scales: planData.chartType !== 'doughnut' ? {
+                    x: {
+                        ticks: { padding: 10 },
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { padding: 10 }
+                    }
+                } : {}
+            };
+            
+            if (planData.isStacked) {
+                // Specific configuration for stacked horizontal bar chart
+                options.scales.x.stacked = true;
+                options.scales.y.stacked = true;
+                options.scales.y.reverse = true; // Ensures the order of labels is correct in RTL
+            }
+
+            new Chart(ctx, {
+                type: planData.chartType,
+                data: planData.chartData,
+                options: options
+            });
+        }
+        
+        // 1. Initial Render and Event Listeners Setup
+        window.onload = function() {
+            // Render all sections
+            const htmlContent = sectionsOrder.map(id => renderSection(id, appData[id])).join('');
+            mainContent.innerHTML = htmlContent;
+
+            // Initialize Charts for all sections
+            sectionsOrder.forEach(id => {
+                if (appData[id].plan.chartType) {
+                    initChart(id, appData[id].plan);
+                }
+            });
+
+            // Tab functionality handler
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const sectionId = this.dataset.id;
+                    const targetId = this.dataset.target;
+                    
+                    // Deactivate all buttons in this section
+                    document.querySelectorAll(`.tab-btn[data-id="${sectionId}"]`).forEach(btn => btn.classList.remove('active'));
+                    
+                    // Deactivate all contents in this section
+                    document.getElementById(`challenge-${sectionId}`).classList.remove('active');
+                    document.getElementById(`plan-${sectionId}`).classList.remove('active');
+                    
+                    // Activate clicked button and target content
+                    this.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Re-initialize chart if the plan tab is opened (to ensure correct rendering)
+                    if (targetId.startsWith('plan-')) {
+                        const planContent = document.getElementById(`plan-${sectionId}`);
+                        
+                        // Clear existing content and re-render visualization
+                        planContent.innerHTML = `<p class="text-xl font-semibold text-[#004E89] mb-6">${appData[sectionId].plan.intro}</p>` + renderVisualization(sectionId, appData[sectionId].plan);
+
+                        if (appData[sectionId].plan.chartType) {
+                             // Destroy existing chart if it exists before re-initialization (though re-rendering the HTML handles this)
+                             const canvas = document.getElementById(`chart-${sectionId}`);
+                             if (canvas && canvas.chart) {
+                                  canvas.chart.destroy();
+                             }
+                            initChart(sectionId, appData[sectionId].plan);
+                        }
+                    }
+                });
+            });
+
+            // Scroll listener for sticky navbar active state
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (navLink) {
+                        if (entry.isIntersecting) {
+                            // Remove active from all and add to current
+                            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                            navLink.classList.add('active');
+                        }
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" }); // Observe when section is 50% in view
+
+            document.querySelectorAll('.section-card').forEach(section => {
+                observer.observe(section);
+            });
+            
+             // Optional: Set the first link to active initially (since the first section is in view on load)
+             const firstNavLink = document.querySelector('.nav-link');
+             if(firstNavLink) firstNavLink.classList.add('active');
+        };
+    </script>
+</body>
+</html>
